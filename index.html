@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Tool Dabba</title>
+<meta name="claude:search" content="Tool Dabba is a small toolbox web page with a focus timer, a colour palette maker, a password generator and a JSON formatter. It has a cream paper look with thick black borders and hard shadows, like a printed zine or neo-brutalist site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<header class="d-flex justify-content-between align-items-end flex-wrap gap-2">
+<div><h1>Tool<br><u>Dabba</u><span class="tag">v1</span></h1><p class="text-muted" style="margin:10px 0 0">Roz ke kaam ke chhote tools. Na signup, na server.</p></div>
+<button class="btn" id="theme">dark / light</button>
+</header>
+
+<div class="tabs" id="tabs">
+<button class="tab on" data-p="focus">01 Focus</button>
+<button class="tab" data-p="pal">02 Rang</button>
+<button class="tab" data-p="pw">03 Password</button>
+<button class="tab" data-p="js">04 JSON</button>
+</div>
+
+<section class="card pane show" id="focus">
+<h2>Kaam shuru karo</h2>
+<div class="chips" id="modes"><button class="chip on" data-m="25">padhai 25</button><button class="chip" data-m="5">chai 5</button><button class="chip" data-m="15">lamba break 15</button></div>
+<div class="big" id="clock">25:00</div>
+<div class="track"><i id="fill"></i></div>
+<div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary" id="go">Start</button><button class="btn" id="rst">Reset</button><span class="text-muted" id="sess" style="align-self:center">pura hue: 0</span></div>
+</section>
+
+<section class="card pane" id="pal">
+<div class="d-flex justify-content-between flex-wrap gap-2 mb-3"><h2 style="margin:0">Rang ki palette</h2><button class="btn btn-primary" id="gen">Naya banao [space]</button></div>
+<div class="sw" id="sw"></div>
+<p class="text-muted">Rang pe click = HEX copy. Niche wale "lock" se rang fix ho jata hai.</p>
+<button class="btn" id="cssv">CSS variables copy karo</button>
+</section>
+
+<section class="card pane" id="pw">
+<h2>Password banao</h2>
+<div class="out" id="pwo">-</div>
+<div class="bar"><i id="str"></i></div>
+<label>Lambai: <b id="ln">16</b></label>
+<input type="range" id="len" min="6" max="48" value="16">
+<div class="row mt-3"><div class="col"><label><input type="checkbox" id="up" checked> BADE akshar</label><label><input type="checkbox" id="lo" checked> chhote akshar</label></div>
+<div class="col"><label><input type="checkbox" id="nu" checked> number</label><label><input type="checkbox" id="sy" checked> symbols</label></div></div>
+<div class="d-flex gap-2 mt-3"><button class="btn btn-primary" id="pg">Naya do</button><button class="btn" id="pc">Copy</button></div>
+</section>
+
+<section class="card pane" id="js">
+<h2>JSON saaf karo</h2>
+<textarea class="form-control" id="jin" spellcheck="false" placeholder='{"naam":"Aman","skills":["React","Flutter"]}'></textarea>
+<div class="err" id="jer"></div>
+<div class="d-flex gap-2 flex-wrap mt-3"><button class="btn btn-primary" id="jf">Format</button><button class="btn" id="jm">Minify</button><button class="btn" id="jc">Copy</button><button class="btn" id="jx">Clear</button></div>
+</section>
+<footer>HTML, CSS aur JS. Bas.</footer>
+</div>
+<div class="toast" id="toast">Copy ho gaya</div>
+<script src="script.js"></script>
+</body>
+</html>
